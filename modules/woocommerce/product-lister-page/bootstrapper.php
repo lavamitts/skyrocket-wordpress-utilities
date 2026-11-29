@@ -1,2 +1,2 @@
 <?php
-require_once 'lister-show-basket-amounts.php';
+// require_once 'lister-show-basket-amounts.php';

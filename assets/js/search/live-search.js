@@ -1,5 +1,4 @@
 (function () {
-  console.log("Using the new file 2");
   const cfg = window.bbcLiveSearch;
   if (!cfg) return;
 

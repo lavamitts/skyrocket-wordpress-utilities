@@ -185,3 +185,8 @@ Provides shortcodes for displaying the current year and date.
 - Namespace icon classes properly
 - Avoids issues with price icon showing
 - icon only shows now when combined with the "icon" class
+
+## 1.4.2 - Excision of some WooCommerce functionality
+
+- Removal of product lister page customisations
+- Devolution either to project or to a custom WooCommerce utilities plugin
