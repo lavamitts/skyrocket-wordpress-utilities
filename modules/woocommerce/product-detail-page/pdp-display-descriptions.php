@@ -7,31 +7,41 @@
  * the WooCommerce single product page.
  */
 
-// Replace the short description with the long description.
+// Prevent the short description from rendering on single product pages.
+add_action('wp', function () {
+    if (is_product()) {
+        remove_action(
+            'woocommerce_single_product_summary',
+            'woocommerce_template_single_excerpt',
+            20
+        );
+    }
+}, 20);
 
+add_filter('woocommerce_short_description', function ($short_description) {
+    return is_product() ? '' : $short_description;
+}, 20);
+
+// Display the full description in place of the short description.
 add_action('woocommerce_single_product_summary', function () {
     global $product;
 
-    if (!$product) {
+    if (!$product instanceof WC_Product) {
         return;
     }
 
-    // Remove the short description.
-    remove_action(
-        'woocommerce_single_product_summary',
-        'woocommerce_template_single_excerpt',
-        20
-    );
+    $description = $product->get_description();
 
-    // Display the full description in its place.
+    if ($description === '') {
+        return;
+    }
+
     echo '<div class="woocommerce-product-details__long-description">';
-    echo apply_filters('the_content', $product->get_description());
+    echo apply_filters('the_content', $description);
     echo '</div>';
+}, 20);
 
-}, 21);
-
-
-// Remove the normal long description from the bottom of the product page.
+// Remove the normal long description tab from the bottom of the product page.
 add_filter('woocommerce_product_tabs', function ($tabs) {
     unset($tabs['description']);
 

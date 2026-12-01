@@ -190,3 +190,7 @@ Provides shortcodes for displaying the current year and date.
 
 - Removal of product lister page customisations
 - Devolution either to project or to a custom WooCommerce utilities plugin
+
+## 1.4.3 - Correct issue with WooCommerce PDP showing both short and long descriptions
+
+- Short description now hidden on PDP
